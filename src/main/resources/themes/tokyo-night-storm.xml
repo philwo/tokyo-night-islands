@@ -69,7 +69,7 @@
     </option>
     <option name="DELETED_TEXT_ATTRIBUTES">
       <value>
-        <option name="BACKGROUND" value="342d3f"/>
+        <option name="BACKGROUND" value="52313f"/>
       </value>
     </option>
     <option name="FOLDED_TEXT_ATTRIBUTES">
@@ -491,17 +491,17 @@
     </option>
     <option name="DIFF_INSERTED">
       <value>
-        <option name="BACKGROUND" value="293a4c"/>
+        <option name="BACKGROUND" value="2b485a"/>
       </value>
     </option>
     <option name="DIFF_MODIFIED">
       <value>
-        <option name="BACKGROUND" value="2d364e"/>
+        <option name="BACKGROUND" value="272d43"/>
       </value>
     </option>
     <option name="DIFF_DELETED">
       <value>
-        <option name="BACKGROUND" value="342d3f"/>
+        <option name="BACKGROUND" value="52313f"/>
       </value>
     </option>
     <option name="DIFF_CONFLICT">
@@ -511,7 +511,7 @@
     </option>
     <option name="BREAKPOINT_ATTRIBUTES">
       <value>
-        <option name="BACKGROUND" value="342d3f"/>
+        <option name="BACKGROUND" value="52313f"/>
       </value>
     </option>
     <option name="EXECUTIONPOINT_ATTRIBUTES">

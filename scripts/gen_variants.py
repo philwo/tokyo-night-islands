@@ -12,9 +12,6 @@ storm = {
     "283457": "2e3c64",
     "232433": "2b3047",
     "363b54": "3b4261",
-    "20303b": "293a4c",
-    "1f2231": "2d364e",
-    "37222c": "342d3f",
 }
 
 moon = {
@@ -53,9 +50,6 @@ moon = {
     "449dab": "b8db87",
     "6183bb": "7ca1f2",
     "914c54": "e26a75",
-    "20303b": "333b45",
-    "1f2231": "2f3652",
-    "37222c": "3e2e3f",
     "42465d": "444a73",
 }
 
@@ -100,18 +94,16 @@ day = {
     "c7a9ff": "a463ff",
     "a4daff": "007ea8",
     "449dab": "4197a4",
+    "41a6b5": "38919f",
     "6183bb": "506d9c",
     "914c54": "c47981",
-    "20303b": "b7ced5",
-    "1f2231": "d5d9e4",
-    "37222c": "dababe",
 }
 
 
 def blend(fg, bg, alpha):
     f = [int(fg[i : i + 2], 16) for i in (0, 2, 4)]
     b = [int(bg[i : i + 2], 16) for i in (0, 2, 4)]
-    return "".join(f"{round(b[i] + alpha * (f[i] - b[i])):02x}" for i in range(3))
+    return "".join(f"{int(b[i] + alpha * (f[i] - b[i]) + 0.5):02x}" for i in range(3))
 
 
 file_tints = [
@@ -124,8 +116,14 @@ file_tints = [
     ("565f89", 0.3),
 ]
 
+diff_tints = [
+    ("41a6b5", 0.25),
+    ("394b70", 0.15),
+    ("db4b4b", 0.25),
+]
+
 for mapping in (storm, moon, day):
-    for accent, alpha in file_tints:
+    for accent, alpha in file_tints + diff_tints:
         night = blend(accent, "1a1b26", alpha)
         mapping[night] = blend(mapping.get(accent, accent), mapping["1a1b26"], alpha)
 
