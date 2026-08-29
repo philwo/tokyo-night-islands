@@ -14,6 +14,11 @@
     tokyonight.nvim palette by folke.
     ]]></description>
     <change-notes><![CDATA[
+    <b>0.7.0</b>
+    <ul>
+        <li>New Light variant with enkia's classic Tokyo Night Light palette; Day remains folke's light palette.</li>
+        <li>Diff backgrounds follow the tokyonight.nvim 4.0 overlay colors.</li>
+    </ul>
     <b>0.6.0</b>
     <ul>
         <li>File status colors in the project view and commit tool window follow the Tokyo Night git colors.</li>
@@ -32,5 +37,6 @@
         <themeProvider id="de.philwo.tokyo-night-islands.storm" path="/themes/tokyo-night-storm.theme.json"/>
         <themeProvider id="de.philwo.tokyo-night-islands.moon" path="/themes/tokyo-night-moon.theme.json"/>
         <themeProvider id="de.philwo.tokyo-night-islands.day" path="/themes/tokyo-night-day.theme.json"/>
+        <themeProvider id="de.philwo.tokyo-night-islands.light" path="/themes/tokyo-night-light.theme.json"/>
     </extensions>
 </idea-plugin>

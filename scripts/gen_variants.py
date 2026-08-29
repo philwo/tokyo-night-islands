@@ -2,6 +2,13 @@ import pathlib
 
 root = pathlib.Path(__file__).resolve().parent.parent / "src/main/resources/themes"
 
+
+def blend(fg, bg, alpha):
+    f = [int(fg[i : i + 2], 16) for i in (0, 2, 4)]
+    b = [int(bg[i : i + 2], 16) for i in (0, 2, 4)]
+    return "".join(f"{int(b[i] + alpha * (f[i] - b[i]) + 0.5):02x}" for i in range(3))
+
+
 storm = {
     "101014": "171a28",
     "1a1b26": "24283b",
@@ -94,17 +101,53 @@ day = {
     "c7a9ff": "a463ff",
     "a4daff": "007ea8",
     "449dab": "4197a4",
-    "41a6b5": "38919f",
     "6183bb": "506d9c",
     "914c54": "c47981",
 }
 
-
-def blend(fg, bg, alpha):
-    f = [int(fg[i : i + 2], 16) for i in (0, 2, 4)]
-    b = [int(bg[i : i + 2], 16) for i in (0, 2, 4)]
-    return "".join(f"{int(b[i] + alpha * (f[i] - b[i]) + 0.5):02x}" for i in range(3))
-
+light = {
+    "101014": "cbccd1",
+    "1a1b26": "d5d6db",
+    "16161e": "cbccd1",
+    "14141b": "e7e7ee",
+    "15161e": "0f0f14",
+    "1e202e": "dcdee3",
+    "292e42": "cdced1",
+    "283457": blend("acb0bf", "d5d6db", 64 / 255),
+    "232433": "d0d4e3",
+    "363b54": "9da0ab",
+    "787c99": "4c505e",
+    "42465d": "cdced1",
+    "c0caf5": "343b58",
+    "a9b1d6": "343b58",
+    "565f89": "9699a3",
+    "545c7e": "828594",
+    "737aa2": "707280",
+    "3b4261": "c1c2c7",
+    "414868": "828594",
+    "3d59a1": blend("34548a", "d5d6db", 0.5),
+    "394b70": blend("34548a", "d5d6db", 0.25),
+    "7aa2f7": "34548a",
+    "2ac3de": "166775",
+    "0db9d7": "0f4b6e",
+    "89ddff": "4c505e",
+    "7dcfff": "0f4b6e",
+    "bb9af7": "5a4a78",
+    "9ece6a": "485e30",
+    "73daca": "33635c",
+    "e0af68": "8f5e15",
+    "ff9e64": "965027",
+    "f7768e": "8c4351",
+    "db4b4b": "942f2f",
+    "ff899d": "8c4351",
+    "9fe044": "485e30",
+    "faba4a": "8f5e15",
+    "8db0ff": "34548a",
+    "c7a9ff": "5a4a78",
+    "a4daff": "0f4b6e",
+    "449dab": "166775",
+    "6183bb": "2959aa",
+}
 
 file_tints = [
     ("e0af68", 0.2),
@@ -122,10 +165,21 @@ diff_tints = [
     ("db4b4b", 0.25),
 ]
 
-for mapping in (storm, moon, day):
-    for accent, alpha in file_tints + diff_tints:
+diff_overlays = {
+    id(storm): {},
+    id(moon): {"db4b4b": "c53b53"},
+    id(day): {"41a6b5": "38919f", "394b70": "92a6d5", "db4b4b": "c64343"},
+    id(light): {"41a6b5": "2d9c91", "394b70": "34548a", "db4b4b": "e86868"},
+}
+
+for mapping in (storm, moon, day, light):
+    for accent, alpha in file_tints:
         night = blend(accent, "1a1b26", alpha)
         mapping[night] = blend(mapping.get(accent, accent), mapping["1a1b26"], alpha)
+    overlays = diff_overlays[id(mapping)]
+    for overlay, alpha in diff_tints:
+        night = blend(overlay, "1a1b26", alpha)
+        mapping[night] = blend(overlays.get(overlay, overlay), mapping["1a1b26"], alpha)
 
 
 def substitute(text, mapping):
@@ -143,7 +197,7 @@ def moon_fixups(json_out, xml_out):
     return json_out, xml_out
 
 
-def day_fixups(json_out, xml_out):
+def light_ui_fixups(json_out, xml_out):
     json_out = json_out.replace('"dark": true', '"dark": false')
     json_out = json_out.replace(
         '"parentTheme": "Islands Dark"', '"parentTheme": "Islands Light"'
@@ -158,7 +212,8 @@ def day_fixups(json_out, xml_out):
 variants = [
     ("storm", "Storm", storm, None),
     ("moon", "Moon", moon, moon_fixups),
-    ("day", "Day", day, day_fixups),
+    ("day", "Day", day, light_ui_fixups),
+    ("light", "Light", light, light_ui_fixups),
 ]
 
 for suffix, name, mapping, fixups in variants:

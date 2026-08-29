@@ -6,13 +6,15 @@ an unofficial port based on the original Tokyo Night themes.
 The plugin builds on the bundled Islands Dark theme through child
 themes. It inherits the current platform look (rounded islands,
 spacing, component styling) from Islands Dark and applies the Tokyo
-Night palette on top. It ships four variants, each with a matching
+Night palette on top. It ships five variants, each with a matching
 editor color scheme:
 
 - Tokyo Night: the classic Night palette.
 - Tokyo Night Storm: the same accents on lighter blue-grey backgrounds.
 - Tokyo Night Moon: folke's Moon palette with its own accent set.
-- Tokyo Night Day: the light variant, a child of Islands Light.
+- Tokyo Night Day: folke's light palette, a child of Islands Light.
+- Tokyo Night Light: enkia's classic light palette, a child of
+  Islands Light.
 
 Requires a JetBrains IDE 2025.3 or later. I personally use and test it
 in GoLand 2026.2.
