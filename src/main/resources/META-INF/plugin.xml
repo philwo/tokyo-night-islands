@@ -16,8 +16,9 @@
     <change-notes><![CDATA[
     <b>0.7.0</b>
     <ul>
-        <li>New Light variant with enkia's classic Tokyo Night Light palette; Day remains folke's light palette.</li>
-        <li>Diff backgrounds follow the tokyonight.nvim 4.0 overlay colors.</li>
+        <li>New Light variant with enkia's current Tokyo Night Light palette; Day remains folke's light palette.</li>
+        <li>Diff backgrounds follow the tokyonight.nvim 4.0 overlay colors; conflicts use a magenta tint.</li>
+        <li>String escapes are magenta, following tokyonight.nvim.</li>
     </ul>
     <b>0.6.0</b>
     <ul>

@@ -125,7 +125,7 @@
     </option>
     <option name="DEFAULT_VALID_STRING_ESCAPE">
       <value>
-        <option name="FOREGROUND" value="89ddff"/>
+        <option name="FOREGROUND" value="c099ff"/>
       </value>
     </option>
     <option name="DEFAULT_INVALID_STRING_ESCAPE">
@@ -506,7 +506,7 @@
     </option>
     <option name="DIFF_CONFLICT">
       <value>
-        <option name="BACKGROUND" value="394b70"/>
+        <option name="BACKGROUND" value="3a3654"/>
       </value>
     </option>
     <option name="BREAKPOINT_ATTRIBUTES">

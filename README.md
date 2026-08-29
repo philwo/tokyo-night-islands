@@ -13,7 +13,7 @@ editor color scheme:
 - Tokyo Night Storm: the same accents on lighter blue-grey backgrounds.
 - Tokyo Night Moon: folke's Moon palette with its own accent set.
 - Tokyo Night Day: folke's light palette, a child of Islands Light.
-- Tokyo Night Light: enkia's classic light palette, a child of
+- Tokyo Night Light: enkia's current light palette, a child of
   Islands Light.
 
 Requires a JetBrains IDE 2025.3 or later. I personally use and test it

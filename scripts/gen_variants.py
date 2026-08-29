@@ -106,45 +106,45 @@ day = {
 }
 
 light = {
-    "101014": "cbccd1",
-    "1a1b26": "d5d6db",
-    "16161e": "cbccd1",
-    "14141b": "e7e7ee",
-    "15161e": "0f0f14",
+    "101014": "d6d8df",
+    "1a1b26": "e6e7ed",
+    "16161e": "d6d8df",
+    "14141b": "ffffff",
+    "15161e": "343b58",
     "1e202e": "dcdee3",
     "292e42": "cdced1",
-    "283457": blend("acb0bf", "d5d6db", 64 / 255),
+    "283457": blend("acb0bf", "e6e7ed", 64 / 255),
     "232433": "d0d4e3",
     "363b54": "9da0ab",
-    "787c99": "4c505e",
+    "787c99": "363c4d",
     "42465d": "cdced1",
-    "c0caf5": "343b58",
-    "a9b1d6": "343b58",
-    "565f89": "9699a3",
-    "545c7e": "828594",
+    "c0caf5": "343b59",
+    "a9b1d6": "343b59",
+    "565f89": "888b94",
+    "545c7e": "9da0ab",
     "737aa2": "707280",
-    "3b4261": "c1c2c7",
-    "414868": "828594",
-    "3d59a1": blend("34548a", "d5d6db", 0.5),
-    "394b70": blend("34548a", "d5d6db", 0.25),
-    "7aa2f7": "34548a",
-    "2ac3de": "166775",
+    "3b4261": blend("707280", "e6e7ed", 0.35),
+    "414868": "707280",
+    "3d59a1": blend("2959aa", "e6e7ed", 0.55),
+    "394b70": blend("2959aa", "e6e7ed", 0.25),
+    "7aa2f7": "2959aa",
+    "2ac3de": "006c86",
     "0db9d7": "0f4b6e",
-    "89ddff": "4c505e",
+    "89ddff": "006c86",
     "7dcfff": "0f4b6e",
-    "bb9af7": "5a4a78",
-    "9ece6a": "485e30",
+    "bb9af7": "65359d",
+    "9ece6a": "385f0d",
     "73daca": "33635c",
     "e0af68": "8f5e15",
     "ff9e64": "965027",
     "f7768e": "8c4351",
-    "db4b4b": "942f2f",
+    "db4b4b": "bd4040",
     "ff899d": "8c4351",
-    "9fe044": "485e30",
+    "9fe044": "33635c",
     "faba4a": "8f5e15",
-    "8db0ff": "34548a",
-    "c7a9ff": "5a4a78",
-    "a4daff": "0f4b6e",
+    "8db0ff": "2959aa",
+    "c7a9ff": "7b43ba",
+    "a4daff": "006c86",
     "449dab": "166775",
     "6183bb": "2959aa",
 }
@@ -163,13 +163,14 @@ diff_tints = [
     ("41a6b5", 0.25),
     ("394b70", 0.15),
     ("db4b4b", 0.25),
+    ("bb9af7", 0.15),
 ]
 
 diff_overlays = {
     id(storm): {},
     id(moon): {"db4b4b": "c53b53"},
     id(day): {"41a6b5": "38919f", "394b70": "92a6d5", "db4b4b": "c64343"},
-    id(light): {"41a6b5": "2d9c91", "394b70": "34548a", "db4b4b": "e86868"},
+    id(light): {"41a6b5": "2d9c91", "394b70": "2959aa", "db4b4b": "e86868"},
 }
 
 for mapping in (storm, moon, day, light):
@@ -179,7 +180,8 @@ for mapping in (storm, moon, day, light):
     overlays = diff_overlays[id(mapping)]
     for overlay, alpha in diff_tints:
         night = blend(overlay, "1a1b26", alpha)
-        mapping[night] = blend(overlays.get(overlay, overlay), mapping["1a1b26"], alpha)
+        variant_overlay = overlays.get(overlay, mapping.get(overlay, overlay))
+        mapping[night] = blend(variant_overlay, mapping["1a1b26"], alpha)
 
 
 def substitute(text, mapping):
@@ -209,11 +211,26 @@ def light_ui_fixups(json_out, xml_out):
     return json_out, xml_out
 
 
+def light_palette_fixups(json_out, xml_out):
+    json_out, xml_out = light_ui_fixups(json_out, xml_out)
+    for attr in ("BRACES", "BRACKETS", "PARENTHS", "DOT", "COMMA", "SEMICOLON"):
+        xml_out = xml_out.replace(
+            f'<option name="DEFAULT_{attr}">\n      <value>\n        <option name="FOREGROUND" value="343b59"/>',
+            f'<option name="DEFAULT_{attr}">\n      <value>\n        <option name="FOREGROUND" value="484c61"/>',
+        )
+    for attr in ("GRAY", "WHITE"):
+        xml_out = xml_out.replace(
+            f'<option name="CONSOLE_{attr}_OUTPUT">\n      <value>\n        <option name="FOREGROUND" value="343b59"/>',
+            f'<option name="CONSOLE_{attr}_OUTPUT">\n      <value>\n        <option name="FOREGROUND" value="707280"/>',
+        )
+    return json_out, xml_out
+
+
 variants = [
     ("storm", "Storm", storm, None),
     ("moon", "Moon", moon, moon_fixups),
     ("day", "Day", day, light_ui_fixups),
-    ("light", "Light", light, light_ui_fixups),
+    ("light", "Light", light, light_palette_fixups),
 ]
 
 for suffix, name, mapping, fixups in variants:
