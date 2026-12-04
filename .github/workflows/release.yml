@@ -1,0 +1,84 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Verify tag matches build.gradle.kts version
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          EXPECTED="v$(sed -n 's/^version = "\(.*\)"/\1/p' build.gradle.kts)"
+          if [[ "$TAG" != "$EXPECTED" ]]; then
+            echo "Tag $TAG does not match build.gradle.kts version ($EXPECTED)" >&2
+            exit 1
+          fi
+
+      - name: Check that generated variants are in sync
+        run: |
+          python3 scripts/gen_variants.py
+          git diff --exit-code
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Build and verify plugin
+        run: ./gradlew buildPlugin verifyPluginProjectConfiguration verifyPluginStructure verifyPlugin
+
+      - name: Prepare release assets and notes
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          ZIP="tokyo-night-islands-${VERSION}.zip"
+          (cd build/distributions && sha256sum "$ZIP" > "${ZIP}.sha256")
+          python3 - "$VERSION" > release-notes.md <<'PYEOF'
+          import html, re, sys, xml.etree.ElementTree as ET
+          ver = sys.argv[1]
+          root = ET.parse("src/main/resources/META-INF/plugin.xml").getroot()
+          notes = root.findtext("change-notes") or ""
+          m = re.search(rf"<b>\s*{re.escape(ver)}\s*</b>\s*<ul>(.*?)</ul>", notes, re.S)
+          if m:
+              items = re.findall(r"<li>(.*?)</li>", m.group(1), re.S)
+              for item in items:
+                  text = html.unescape(re.sub(r"\s+", " ", item).strip())
+                  print(f"- {text}")
+          PYEOF
+          cat release-notes.md
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          ZIP="build/distributions/tokyo-night-islands-${VERSION}.zip"
+          if [[ -s release-notes.md ]]; then
+            gh release create "$GITHUB_REF_NAME" "$ZIP" "${ZIP}.sha256" \
+              --title "Tokyo Night Islands ${GITHUB_REF_NAME}" \
+              --notes-file release-notes.md
+          else
+            gh release create "$GITHUB_REF_NAME" "$ZIP" "${ZIP}.sha256" \
+              --title "Tokyo Night Islands ${GITHUB_REF_NAME}" \
+              --generate-notes
+          fi
+
+      - name: Publish to JetBrains Marketplace (if PUBLISH_TOKEN is configured)
+        env:
+          PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
+        run: |
+          if [[ -n "$PUBLISH_TOKEN" ]]; then
+            ./gradlew publishPlugin
+          else
+            echo "PUBLISH_TOKEN secret is not set; skipping Marketplace upload."
+          fi

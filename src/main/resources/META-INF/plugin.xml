@@ -20,6 +20,10 @@
         <li>New Light variant with enkia's current Tokyo Night Light palette; Day remains folke's light palette.</li>
         <li>Diff backgrounds follow the tokyonight.nvim 4.0 overlay colors; conflicts use a magenta tint.</li>
         <li>String escapes are magenta, following tokyonight.nvim.</li>
+        <li>Restored scrollbar error-stripe markers for diagnostics, TODOs, search results, symbol usages, diffs, and breakpoints.</li>
+        <li>Styled editor breadcrumbs, sticky lines, diff separators, injected fragments, and component focus halos to match the palette.</li>
+        <li>Added full reworked terminal (BLOCK_TERMINAL_*) and ANSI console background palettes.</li>
+        <li>Improved Day and Light contrast on buttons, counters, and search highlights, fixed Light's selection hierarchy, and preserved syntax colors inside light-theme selections.</li>
     </ul>
     <b>0.6.0</b>
     <ul>
