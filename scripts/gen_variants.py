@@ -1,4 +1,5 @@
 import pathlib
+import re
 
 root = pathlib.Path(__file__).resolve().parent.parent / "src/main/resources/themes"
 
@@ -113,7 +114,7 @@ light = {
     "15161e": "343b58",
     "1e202e": "dcdee3",
     "292e42": "cdced1",
-    "283457": blend("acb0bf", "e6e7ed", 64 / 255),
+    "283457": blend("2959aa", "e6e7ed", 0.25),
     "232433": "d0d4e3",
     "363b54": "9da0ab",
     "787c99": "363c4d",
@@ -126,7 +127,7 @@ light = {
     "3b4261": blend("707280", "e6e7ed", 0.35),
     "414868": "707280",
     "3d59a1": blend("2959aa", "e6e7ed", 0.55),
-    "394b70": blend("2959aa", "e6e7ed", 0.25),
+    "394b70": blend("2959aa", "e6e7ed", 0.35),
     "7aa2f7": "2959aa",
     "2ac3de": "006c86",
     "0db9d7": "0f4b6e",
@@ -147,6 +148,7 @@ light = {
     "a4daff": "006c86",
     "449dab": "166775",
     "6183bb": "2959aa",
+    "914c54": "8c4351",
 }
 
 file_tints = [
@@ -185,43 +187,113 @@ for mapping in (storm, moon, day, light):
 
 
 def substitute(text, mapping):
-    for old, new in mapping.items():
-        text = text.replace(old, new)
-        text = text.replace(old.upper(), new)
-    return text
+    if not mapping:
+        return text
+    lower_map = {k.lower(): v for k, v in mapping.items()}
+    keys = "|".join(re.escape(k) for k in lower_map)
+    pattern = re.compile(rf'(?:(?<=#)|(?<=value="))(?:{keys})', re.IGNORECASE)
+    return pattern.sub(lambda m: lower_map[m.group(0).lower()], text)
+
+
+def promote_primary_fg(xml_out, old_fg, new_fg):
+    xml_out = xml_out.replace(
+        f'<option name="BLOCK_TERMINAL_DEFAULT_FOREGROUND" value="{old_fg}"/>',
+        f'<option name="BLOCK_TERMINAL_DEFAULT_FOREGROUND" value="{new_fg}"/>',
+    )
+    for attr in ("TEXT", "CONSOLE_NORMAL_OUTPUT", "CONSOLE_SYSTEM_OUTPUT"):
+        xml_out = xml_out.replace(
+            f'<option name="{attr}">\n      <value>\n        <option name="FOREGROUND" value="{old_fg}"/>',
+            f'<option name="{attr}">\n      <value>\n        <option name="FOREGROUND" value="{new_fg}"/>',
+        )
+    return xml_out
 
 
 def moon_fixups(json_out, xml_out):
-    xml_out = xml_out.replace(
-        '<option name="TEXT">\n      <value>\n        <option name="FOREGROUND" value="828bb8"/>',
-        '<option name="TEXT">\n      <value>\n        <option name="FOREGROUND" value="c8d3f5"/>',
-    )
+    xml_out = promote_primary_fg(xml_out, "828bb8", "c8d3f5")
     return json_out, xml_out
 
 
-def light_ui_fixups(json_out, xml_out):
+def light_ui_fixups(json_out, xml_out, blue0, fg, search_bg, active_search_bg):
     json_out = json_out.replace('"dark": true', '"dark": false')
     json_out = json_out.replace(
         '"parentTheme": "Islands Dark"', '"parentTheme": "Islands Light"'
     )
     json_out = json_out.replace(
+        '"Button.default.startBackground": "blue0"',
+        '"Button.default.startBackground": "blue"',
+    )
+    json_out = json_out.replace(
+        '"Button.default.endBackground": "blue0"',
+        '"Button.default.endBackground": "blue"',
+    )
+    json_out = json_out.replace(
         '"Button.default.foreground": "fg"', '"Button.default.foreground": "#ffffff"'
     )
+    json_out = json_out.replace(
+        '"Counter.background": "blue0"', '"Counter.background": "blue"'
+    )
+    json_out = json_out.replace(
+        '"Counter.foreground": "fg"', '"Counter.foreground": "#ffffff"'
+    )
+    json_out = json_out.replace(
+        '"SearchMatch.startBackground": "blue0"',
+        '"SearchMatch.startBackground": "bgSelection"',
+    )
+    json_out = json_out.replace(
+        '"SearchMatch.endBackground": "blue0"',
+        '"SearchMatch.endBackground": "bgSelection"',
+    )
     xml_out = xml_out.replace('parent_scheme="Darcula"', 'parent_scheme="Default"')
+    for attr in ("SEARCH_RESULT_ATTRIBUTES", "WRITE_SEARCH_RESULT_ATTRIBUTES"):
+        xml_out = xml_out.replace(
+            f'<option name="{attr}">\n      <value>\n        <option name="BACKGROUND" value="{blue0}"/>',
+            f'<option name="{attr}">\n      <value>\n        <option name="BACKGROUND" value="{search_bg}"/>',
+        )
+    xml_out = xml_out.replace(
+        f'<option name="TEXT_SEARCH_RESULT_ATTRIBUTES">\n      <value>\n        <option name="FOREGROUND" value="{fg}"/>\n        <option name="BACKGROUND" value="{blue0}"/>',
+        f'<option name="TEXT_SEARCH_RESULT_ATTRIBUTES">\n      <value>\n        <option name="FOREGROUND" value="ffffff"/>\n        <option name="BACKGROUND" value="{active_search_bg}"/>',
+    )
+    return json_out, xml_out
+
+
+def day_fixups(json_out, xml_out):
+    json_out, xml_out = light_ui_fixups(
+        json_out,
+        xml_out,
+        blue0=day["3d59a1"],
+        fg=day["c0caf5"],
+        search_bg=blend("2e7de9", "e1e2e7", 0.25),
+        active_search_bg=day["7aa2f7"],
+    )
+    xml_out = promote_primary_fg(xml_out, "6172b0", "3760bf")
     return json_out, xml_out
 
 
 def light_palette_fixups(json_out, xml_out):
-    json_out, xml_out = light_ui_fixups(json_out, xml_out)
+    json_out, xml_out = light_ui_fixups(
+        json_out,
+        xml_out,
+        blue0=light["3d59a1"],
+        fg=light["c0caf5"],
+        search_bg=blend("2959aa", "e6e7ed", 0.35),
+        active_search_bg=light["7aa2f7"],
+    )
     for attr in ("BRACES", "BRACKETS", "PARENTHS", "DOT", "COMMA", "SEMICOLON"):
         xml_out = xml_out.replace(
             f'<option name="DEFAULT_{attr}">\n      <value>\n        <option name="FOREGROUND" value="343b59"/>',
             f'<option name="DEFAULT_{attr}">\n      <value>\n        <option name="FOREGROUND" value="484c61"/>',
         )
-    for attr in ("GRAY", "WHITE"):
+    for console_attr, block_attr, color in (
+        ("CONSOLE_GRAY_OUTPUT", "BLOCK_TERMINAL_WHITE", "484c61"),
+        ("CONSOLE_WHITE_OUTPUT", "BLOCK_TERMINAL_WHITE_BRIGHT", "888b94"),
+    ):
         xml_out = xml_out.replace(
-            f'<option name="CONSOLE_{attr}_OUTPUT">\n      <value>\n        <option name="FOREGROUND" value="343b59"/>',
-            f'<option name="CONSOLE_{attr}_OUTPUT">\n      <value>\n        <option name="FOREGROUND" value="707280"/>',
+            f'<option name="{console_attr}">\n      <value>\n        <option name="FOREGROUND" value="343b59"/>\n        <option name="BACKGROUND" value="343b59"/>',
+            f'<option name="{console_attr}">\n      <value>\n        <option name="FOREGROUND" value="{color}"/>\n        <option name="BACKGROUND" value="{color}"/>',
+        )
+        xml_out = xml_out.replace(
+            f'<option name="{block_attr}">\n      <value>\n        <option name="FOREGROUND" value="343b59"/>',
+            f'<option name="{block_attr}">\n      <value>\n        <option name="FOREGROUND" value="{color}"/>',
         )
     return json_out, xml_out
 
@@ -229,7 +301,7 @@ def light_palette_fixups(json_out, xml_out):
 variants = [
     ("storm", "Storm", storm, None),
     ("moon", "Moon", moon, moon_fixups),
-    ("day", "Day", day, light_ui_fixups),
+    ("day", "Day", day, day_fixups),
     ("light", "Light", light, light_palette_fixups),
 ]
 

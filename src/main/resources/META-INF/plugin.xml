@@ -5,10 +5,11 @@
     <description><![CDATA[
     An unofficial Tokyo Night theme for the JetBrains Islands UI.
     <br/><br/>
-    A child theme of the bundled Islands Dark theme, so it inherits the
-    current platform look (rounded islands, spacing, component styling)
-    and applies the Tokyo Night palette on top. Includes a matching
-    editor color scheme.
+    Builds on the bundled Islands Dark and Islands Light themes via child
+    themes, so it inherits the current platform look (rounded islands,
+    spacing, component styling) and applies the Tokyo Night palette on top.
+    Ships five variants -- Night, Storm, Moon, Day, and Light -- each with
+    a matching editor color scheme.
     <br/><br/>
     Colors are based on Tokyo Night by enkia (VS Code) and the
     tokyonight.nvim palette by folke.

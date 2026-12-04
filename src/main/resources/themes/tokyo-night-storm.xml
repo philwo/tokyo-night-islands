@@ -4,9 +4,12 @@
     <option name="MODIFIED_LINES_COLOR" value="6183bb"/>
     <option name="DELETED_LINES_COLOR" value="914c54"/>
     <option name="ANNOTATIONS_COLOR" value="565f89"/>
+    <option name="BLOCK_TERMINAL_DEFAULT_BACKGROUND" value="24283b"/>
+    <option name="BLOCK_TERMINAL_DEFAULT_FOREGROUND" value="a9b1d6"/>
     <option name="CARET_COLOR" value="c0caf5"/>
     <option name="CARET_ROW_COLOR" value="292e42"/>
     <option name="CONSOLE_BACKGROUND_KEY" value="24283b"/>
+    <option name="DIFF_SEPARATORS_BACKGROUND" value="1f2335"/>
     <option name="FILESTATUS_ADDED" value="449dab"/>
     <option name="FILESTATUS_COPIED" value="449dab"/>
     <option name="FILESTATUS_DELETED" value="914c54"/>
@@ -57,6 +60,9 @@
     <option name="ScrollBar.trackColor" value="737aa200"/>
     <option name="SELECTION_BACKGROUND" value="2e3c64"/>
     <option name="SELECTION_FOREGROUND" value=""/>
+    <option name="STICKY_LINES_BACKGROUND" value="24283b"/>
+    <option name="STICKY_LINES_BORDER_COLOR" value="292e42"/>
+    <option name="STICKY_LINES_HOVERED_COLOR" value="292e42"/>
     <option name="TEARLINE_COLOR" value="2b3047"/>
     <option name="SELECTED_TEARLINE_COLOR" value="3b4261"/>
     <option name="WHITESPACES" value="3b4261"/>
@@ -311,50 +317,59 @@
     <option name="IDENTIFIER_UNDER_CARET_ATTRIBUTES">
       <value>
         <option name="BACKGROUND" value="2e3c64"/>
+        <option name="ERROR_STRIPE_COLOR" value="7aa2f7"/>
       </value>
     </option>
     <option name="WRITE_IDENTIFIER_UNDER_CARET_ATTRIBUTES">
       <value>
         <option name="BACKGROUND" value="394b70"/>
+        <option name="ERROR_STRIPE_COLOR" value="bb9af7"/>
       </value>
     </option>
     <option name="SEARCH_RESULT_ATTRIBUTES">
       <value>
         <option name="BACKGROUND" value="3d59a1"/>
+        <option name="ERROR_STRIPE_COLOR" value="7aa2f7"/>
       </value>
     </option>
     <option name="WRITE_SEARCH_RESULT_ATTRIBUTES">
       <value>
         <option name="BACKGROUND" value="3d59a1"/>
+        <option name="ERROR_STRIPE_COLOR" value="bb9af7"/>
       </value>
     </option>
     <option name="TEXT_SEARCH_RESULT_ATTRIBUTES">
       <value>
         <option name="FOREGROUND" value="c0caf5"/>
         <option name="BACKGROUND" value="3d59a1"/>
+        <option name="ERROR_STRIPE_COLOR" value="ff9e64"/>
       </value>
     </option>
     <option name="TODO_DEFAULT_ATTRIBUTES">
       <value>
         <option name="FOREGROUND" value="ff9e64"/>
         <option name="FONT_TYPE" value="3"/>
+        <option name="ERROR_STRIPE_COLOR" value="ff9e64"/>
       </value>
     </option>
     <option name="ERRORS_ATTRIBUTES">
       <value>
         <option name="EFFECT_COLOR" value="db4b4b"/>
+        <option name="ERROR_STRIPE_COLOR" value="db4b4b"/>
         <option name="EFFECT_TYPE" value="2"/>
       </value>
     </option>
     <option name="WARNING_ATTRIBUTES">
       <value>
         <option name="EFFECT_COLOR" value="e0af68"/>
+        <option name="ERROR_STRIPE_COLOR" value="e0af68"/>
         <option name="EFFECT_TYPE" value="2"/>
       </value>
     </option>
     <option name="INFO_ATTRIBUTES">
       <value>
         <option name="EFFECT_COLOR" value="565f89"/>
+        <option name="ERROR_STRIPE_COLOR" value="565f89"/>
         <option name="EFFECT_TYPE" value="2"/>
       </value>
     </option>
@@ -390,6 +405,33 @@
         <option name="BACKGROUND" value="292e42"/>
       </value>
     </option>
+    <option name="BREADCRUMBS_DEFAULT">
+      <value>
+        <option name="FOREGROUND" value="737aa2"/>
+      </value>
+    </option>
+    <option name="BREADCRUMBS_CURRENT">
+      <value>
+        <option name="FOREGROUND" value="c0caf5"/>
+        <option name="BACKGROUND" value="292e42"/>
+      </value>
+    </option>
+    <option name="BREADCRUMBS_HOVERED">
+      <value>
+        <option name="FOREGROUND" value="c0caf5"/>
+        <option name="BACKGROUND" value="292e42"/>
+      </value>
+    </option>
+    <option name="BREADCRUMBS_INACTIVE">
+      <value>
+        <option name="FOREGROUND" value="565f89"/>
+      </value>
+    </option>
+    <option name="INJECTED_LANGUAGE_FRAGMENT">
+      <value>
+        <option name="BACKGROUND" value="292e42"/>
+      </value>
+    </option>
     <option name="CONSOLE_NORMAL_OUTPUT">
       <value>
         <option name="FOREGROUND" value="a9b1d6"/>
@@ -413,79 +455,175 @@
     <option name="CONSOLE_BLACK_OUTPUT">
       <value>
         <option name="FOREGROUND" value="1d202f"/>
+        <option name="BACKGROUND" value="1d202f"/>
       </value>
     </option>
     <option name="CONSOLE_RED_OUTPUT">
       <value>
         <option name="FOREGROUND" value="f7768e"/>
+        <option name="BACKGROUND" value="f7768e"/>
       </value>
     </option>
     <option name="CONSOLE_GREEN_OUTPUT">
       <value>
         <option name="FOREGROUND" value="9ece6a"/>
+        <option name="BACKGROUND" value="9ece6a"/>
       </value>
     </option>
     <option name="CONSOLE_YELLOW_OUTPUT">
       <value>
         <option name="FOREGROUND" value="e0af68"/>
+        <option name="BACKGROUND" value="e0af68"/>
       </value>
     </option>
     <option name="CONSOLE_BLUE_OUTPUT">
       <value>
         <option name="FOREGROUND" value="7aa2f7"/>
+        <option name="BACKGROUND" value="7aa2f7"/>
       </value>
     </option>
     <option name="CONSOLE_MAGENTA_OUTPUT">
       <value>
         <option name="FOREGROUND" value="bb9af7"/>
+        <option name="BACKGROUND" value="bb9af7"/>
       </value>
     </option>
     <option name="CONSOLE_CYAN_OUTPUT">
       <value>
         <option name="FOREGROUND" value="7dcfff"/>
+        <option name="BACKGROUND" value="7dcfff"/>
       </value>
     </option>
     <option name="CONSOLE_GRAY_OUTPUT">
       <value>
         <option name="FOREGROUND" value="a9b1d6"/>
+        <option name="BACKGROUND" value="a9b1d6"/>
       </value>
     </option>
     <option name="CONSOLE_DARKGRAY_OUTPUT">
       <value>
         <option name="FOREGROUND" value="414868"/>
+        <option name="BACKGROUND" value="414868"/>
       </value>
     </option>
     <option name="CONSOLE_RED_BRIGHT_OUTPUT">
       <value>
         <option name="FOREGROUND" value="ff899d"/>
+        <option name="BACKGROUND" value="ff899d"/>
       </value>
     </option>
     <option name="CONSOLE_GREEN_BRIGHT_OUTPUT">
       <value>
         <option name="FOREGROUND" value="9fe044"/>
+        <option name="BACKGROUND" value="9fe044"/>
       </value>
     </option>
     <option name="CONSOLE_YELLOW_BRIGHT_OUTPUT">
       <value>
         <option name="FOREGROUND" value="faba4a"/>
+        <option name="BACKGROUND" value="faba4a"/>
       </value>
     </option>
     <option name="CONSOLE_BLUE_BRIGHT_OUTPUT">
       <value>
         <option name="FOREGROUND" value="8db0ff"/>
+        <option name="BACKGROUND" value="8db0ff"/>
       </value>
     </option>
     <option name="CONSOLE_MAGENTA_BRIGHT_OUTPUT">
       <value>
         <option name="FOREGROUND" value="c7a9ff"/>
+        <option name="BACKGROUND" value="c7a9ff"/>
       </value>
     </option>
     <option name="CONSOLE_CYAN_BRIGHT_OUTPUT">
       <value>
         <option name="FOREGROUND" value="a4daff"/>
+        <option name="BACKGROUND" value="a4daff"/>
       </value>
     </option>
     <option name="CONSOLE_WHITE_OUTPUT">
+      <value>
+        <option name="FOREGROUND" value="c0caf5"/>
+        <option name="BACKGROUND" value="c0caf5"/>
+      </value>
+    </option>
+    <option name="BLOCK_TERMINAL_BLACK">
+      <value>
+        <option name="FOREGROUND" value="1d202f"/>
+      </value>
+    </option>
+    <option name="BLOCK_TERMINAL_RED">
+      <value>
+        <option name="FOREGROUND" value="f7768e"/>
+      </value>
+    </option>
+    <option name="BLOCK_TERMINAL_GREEN">
+      <value>
+        <option name="FOREGROUND" value="9ece6a"/>
+      </value>
+    </option>
+    <option name="BLOCK_TERMINAL_YELLOW">
+      <value>
+        <option name="FOREGROUND" value="e0af68"/>
+      </value>
+    </option>
+    <option name="BLOCK_TERMINAL_BLUE">
+      <value>
+        <option name="FOREGROUND" value="7aa2f7"/>
+      </value>
+    </option>
+    <option name="BLOCK_TERMINAL_MAGENTA">
+      <value>
+        <option name="FOREGROUND" value="bb9af7"/>
+      </value>
+    </option>
+    <option name="BLOCK_TERMINAL_CYAN">
+      <value>
+        <option name="FOREGROUND" value="7dcfff"/>
+      </value>
+    </option>
+    <option name="BLOCK_TERMINAL_WHITE">
+      <value>
+        <option name="FOREGROUND" value="a9b1d6"/>
+      </value>
+    </option>
+    <option name="BLOCK_TERMINAL_BLACK_BRIGHT">
+      <value>
+        <option name="FOREGROUND" value="414868"/>
+      </value>
+    </option>
+    <option name="BLOCK_TERMINAL_RED_BRIGHT">
+      <value>
+        <option name="FOREGROUND" value="ff899d"/>
+      </value>
+    </option>
+    <option name="BLOCK_TERMINAL_GREEN_BRIGHT">
+      <value>
+        <option name="FOREGROUND" value="9fe044"/>
+      </value>
+    </option>
+    <option name="BLOCK_TERMINAL_YELLOW_BRIGHT">
+      <value>
+        <option name="FOREGROUND" value="faba4a"/>
+      </value>
+    </option>
+    <option name="BLOCK_TERMINAL_BLUE_BRIGHT">
+      <value>
+        <option name="FOREGROUND" value="8db0ff"/>
+      </value>
+    </option>
+    <option name="BLOCK_TERMINAL_MAGENTA_BRIGHT">
+      <value>
+        <option name="FOREGROUND" value="c7a9ff"/>
+      </value>
+    </option>
+    <option name="BLOCK_TERMINAL_CYAN_BRIGHT">
+      <value>
+        <option name="FOREGROUND" value="a4daff"/>
+      </value>
+    </option>
+    <option name="BLOCK_TERMINAL_WHITE_BRIGHT">
       <value>
         <option name="FOREGROUND" value="c0caf5"/>
       </value>
@@ -493,26 +631,31 @@
     <option name="DIFF_INSERTED">
       <value>
         <option name="BACKGROUND" value="2b485a"/>
+        <option name="ERROR_STRIPE_COLOR" value="449dab"/>
       </value>
     </option>
     <option name="DIFF_MODIFIED">
       <value>
         <option name="BACKGROUND" value="272d43"/>
+        <option name="ERROR_STRIPE_COLOR" value="6183bb"/>
       </value>
     </option>
     <option name="DIFF_DELETED">
       <value>
         <option name="BACKGROUND" value="52313f"/>
+        <option name="ERROR_STRIPE_COLOR" value="914c54"/>
       </value>
     </option>
     <option name="DIFF_CONFLICT">
       <value>
         <option name="BACKGROUND" value="3b3957"/>
+        <option name="ERROR_STRIPE_COLOR" value="bb9af7"/>
       </value>
     </option>
     <option name="BREAKPOINT_ATTRIBUTES">
       <value>
         <option name="BACKGROUND" value="52313f"/>
+        <option name="ERROR_STRIPE_COLOR" value="db4b4b"/>
       </value>
     </option>
     <option name="EXECUTIONPOINT_ATTRIBUTES">
@@ -568,11 +711,14 @@
     <option name="GO_COMMENT_REFERENCE">
       <value>
         <option name="FOREGROUND" value="565f89"/>
+        <option name="FONT_TYPE" value="2"/>
       </value>
     </option>
     <option name="GO_SHADOWING_VARIABLE">
       <value>
         <option name="FOREGROUND" value="c0caf5"/>
+        <option name="EFFECT_COLOR" value="545c7e"/>
+        <option name="EFFECT_TYPE" value="1"/>
       </value>
     </option>
   </attributes>

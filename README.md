@@ -3,11 +3,11 @@
 Tokyo Night for JetBrains IDEs, adapted for the new Islands UI. This is
 an unofficial port based on the original Tokyo Night themes.
 
-The plugin builds on the bundled Islands Dark theme through child
-themes. It inherits the current platform look (rounded islands,
-spacing, component styling) from Islands Dark and applies the Tokyo
-Night palette on top. It ships five variants, each with a matching
-editor color scheme:
+The plugin builds on the bundled Islands Dark and Islands Light themes
+through child themes. It inherits the current platform look (rounded
+islands, spacing, component styling) from the parent themes and applies
+the Tokyo Night palette on top. It ships five variants, each with a
+matching editor color scheme:
 
 - Tokyo Night: the classic Night palette.
 - Tokyo Night Storm: the same accents on lighter blue-grey backgrounds.
@@ -36,12 +36,12 @@ Appearance.
 ./gradlew runIde
 ```
 
-This starts a sandboxed IntelliJ IDEA Community with the plugin
-installed.
+This starts a sandboxed IntelliJ IDEA with the plugin installed.
 
 ## Design notes
 
-- The theme sets `parentTheme: Islands Dark` and overrides only colors.
+- The dark variants set `parentTheme: Islands Dark` and the light
+  variants set `parentTheme: Islands Light`, overriding only colors.
   JetBrains maintains the structural styling in the parent, which keeps
   this theme working across platform updates.
 - Window frame, main toolbar, and status bar use `#101014`, darker than
